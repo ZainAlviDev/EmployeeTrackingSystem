@@ -1,0 +1,71 @@
+﻿<Window x:Class="ScreenShotService.Pages.ETSTimer"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+       Width="250" Height="300"
+        WindowStartupLocation="CenterScreen"
+        Icon="/Resource/Img/Rango.png"
+        ResizeMode="NoResize"
+        MouseDown="Window_MouseDown"
+        WindowStyle="None" Background="White">
+
+    <Grid>
+
+        <Grid Background="LightGray" Height="30" VerticalAlignment="Top">
+
+            <TextBlock Text="ETS Timer" VerticalAlignment="Center" 
+                       HorizontalAlignment="Left" Margin="10,0,0,0"
+                       Foreground="Black" FontWeight="Bold"/>
+
+
+            <Button Width="25" Height="25" HorizontalAlignment="Right" 
+                    VerticalAlignment="Center" Margin="0,0,35,0"
+                    Background="Transparent" BorderBrush="Transparent"
+                    Click="MinimizeButton_Click">
+                <TextBlock Text="―" FontSize="12" Foreground="Black" 
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Button>
+
+
+            <Button Width="25" Height="25" HorizontalAlignment="Right" 
+                    VerticalAlignment="Center" Margin="0,0,10,0"
+                    Background="Transparent" BorderBrush="Transparent"
+                    Click="CloseButton_Click">
+                <TextBlock Text="✕" FontSize="12" Foreground="Black" 
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Button>
+        </Grid>
+
+        <Image Source="/Resource/Img/HRangoLogo.png" Margin="0,29,18,177" />
+
+        <TextBlock x:Name="TimerDisplay" Text="00:00:00" FontSize="24" FontWeight="Bold" 
+                   HorizontalAlignment="Center" VerticalAlignment="Top" 
+                   Margin="0,124,0,0" Foreground="White" 
+                   Background="Black" Padding="30,5" Width="158" />
+
+        <Button Width="50" Height="50" HorizontalAlignment="Center" 
+                VerticalAlignment="Top" Margin="0,184,0,0" 
+                Background="LightBlue" BorderBrush="LightBlue"
+                BorderThickness="0" Cursor="Hand"
+                Click="PlayButton_Click" RenderTransformOrigin="0.545,0.949">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="LightBlue"/>
+                        <TextBlock Text="▶" FontSize="24" Foreground="White" 
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" 
+                    VerticalAlignment="Bottom" Margin="0,0,0,30">
+            <TextBlock Text="Today Time" FontSize="10" Foreground="Gray" 
+                       Margin="0,0,10,0"/>
+            <TextBlock Text="|" FontSize="10" Foreground="Gray"/>
+            <TextBlock x:Name="Today" Text="00:00:00" FontSize="10" Foreground="Gray" 
+                       Margin="10,0,0,0"/>
+        </StackPanel>
+
+    </Grid>
+</Window>
